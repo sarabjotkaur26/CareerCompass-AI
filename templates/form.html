@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerCompass AI | Career Analysis</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(124,58,237,.30),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(37,99,235,.25),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #070a16,
+                    #10152b 55%,
+                    #080b18
+                );
+
+            padding-bottom: 60px;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            padding: 22px 7%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+        }
+
+
+        .logo img {
+
+            width: 150px;
+
+            height: auto;
+
+            display: block;
+
+            object-fit: contain;
+        }
+
+
+        .back {
+
+            color: #c4c9da;
+
+            text-decoration: none;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            border: 1px solid
+                rgba(255,255,255,.15);
+
+            background:
+                rgba(255,255,255,.05);
+
+            transition: .3s;
+        }
+
+
+        .back:hover {
+
+            color: white;
+
+            background: #7c3aed;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+
+            text-align: center;
+
+            padding: 45px 20px 35px;
+        }
+
+
+        .badge {
+
+            display: inline-block;
+
+            padding: 8px 16px;
+
+            border-radius: 30px;
+
+            color: #c4b5fd;
+
+            background:
+                rgba(139,92,246,.13);
+
+            border:
+                1px solid
+                rgba(167,139,250,.30);
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .header h1 {
+
+            font-size: 48px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .header h1 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a78bfa,
+                    #60a5fa
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .header p {
+
+            color: #9da6bb;
+
+            max-width: 650px;
+
+            margin: auto;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           FORM CONTAINER
+        ========================= */
+
+        .form-container {
+
+            width: 92%;
+
+            max-width: 1100px;
+
+            margin: 20px auto;
+
+            padding: 40px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,.055);
+
+            border:
+                1px solid
+                rgba(255,255,255,.10);
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 30px 80px
+                rgba(0,0,0,.30);
+        }
+
+
+        /* =========================
+           FORM SECTION
+        ========================= */
+
+        .form-section {
+
+            margin-bottom: 42px;
+        }
+
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            font-size: 23px;
+
+            margin-bottom: 22px;
+
+            padding-bottom: 12px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.08);
+        }
+
+
+        .section-icon {
+
+            width: 42px;
+
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #2563eb
+                );
+        }
+
+
+        /* =========================
+           GRID
+        ========================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           FIELD
+        ========================= */
+
+        .field {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .field label {
+
+            color: #d5d9e6;
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+
+        .field input,
+        .field select {
+
+            width: 100%;
+
+            padding: 14px 15px;
+
+            color: white;
+
+            background:
+                rgba(10,14,30,.75);
+
+            border:
+                1px solid
+                rgba(255,255,255,.12);
+
+            border-radius: 12px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            transition: .25s;
+        }
+
+
+        .field input::placeholder {
+
+            color: #6f7890;
+        }
+
+
+        .field select {
+
+            cursor: pointer;
+        }
+
+
+        .field select option {
+
+            background: #11162b;
+
+            color: white;
+        }
+
+
+        .field input:focus,
+        .field select:focus {
+
+            border-color: #8b5cf6;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(139,92,246,.12);
+        }
+
+
+        /* =========================
+           SUGGESTION TEXT
+        ========================= */
+
+        .suggestion {
+
+            color: #747e98;
+
+            font-size: 11px;
+
+            margin-top: -2px;
+
+            line-height: 1.5;
+        }
+
+
+        .suggestion span {
+
+            color: #9f8cf7;
+        }
+
+
+        /* =========================
+           SUBMIT
+        ========================= */
+
+        .submit-area {
+
+            text-align: center;
+
+            padding-top: 10px;
+        }
+
+
+        .submit-btn {
+
+            border: none;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            padding: 16px 38px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #4f46e5
+                );
+
+            box-shadow:
+                0 15px 40px
+                rgba(79,70,229,.30);
+
+            transition: .3s;
+        }
+
+
+        .submit-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 20px 50px
+                rgba(124,58,237,.45);
+        }
+
+
+        .note {
+
+            text-align: center;
+
+            color: #707990;
+
+            font-size: 12px;
+
+            margin-top: 15px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width:750px) {
+
+            .form-container {
+
+                padding: 25px 18px;
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+
+                font-size: 38px;
+            }
+
+            .navbar {
+
+                padding:
+                    18px 5%;
+            }
+
+            .logo img {
+
+                width: 120px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                alt="CareerCompass AI Logo"
+            >
+
+        </div>
+
+
+        <a
+            href="/"
+            class="back"
+        >
+
+            ← Back to Home
+
+        </a>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <section class="header">
+
+        <div class="badge">
+
+            ✦ AI Career Assessment
+
+        </div>
+
+
+        <h1>
+
+            Tell us about
+            <span>yourself.</span>
+
+        </h1>
+
+
+        <p>
+
+            Complete your profile below.
+            CareerCompass AI will analyze your
+            education, skills, interests and
+            experience to recommend a suitable
+            career path.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         FORM
+    ========================= -->
+
+    <div class="form-container">
+
+
+        <form
+            action="/predict"
+            method="POST"
+        >
+
+
+            <!-- =========================
+                 PERSONAL INFORMATION
+            ========================= -->
+
+            <div class="form-section">
+
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+                        👤
+                    </div>
+
+                    Personal Information
+
+                </div>
+
+
+
+                <div class="form-grid">
+
+
+                    <!-- AGE -->
+
+                    <div class="field">
+
+                        <label>
+                            Age
+                        </label>
+
+                        <input
+                            type="number"
+                            name="Age"
+                            min="15"
+                            max="60"
+                            placeholder="Enter your age"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- GENDER -->
+
+                    <div class="field">
+
+                        <label>
+                            Gender
+                        </label>
+
+                        <select
+                            name="Gender"
+                            required
+                        >
+
+                            <option value="">
+                                Select Gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- DEGREE -->
+
+                    <div class="field">
+
+                        <label>
+                            Degree
+                        </label>
+
+                        <select
+                            name="Degree"
+                            required
+                        >
+
+                            <option value="">
+                                Select Degree
+                            </option>
+
+                            <option value="B.Tech">
+                                B.Tech
+                            </option>
+
+                            <option value="BCA">
+                                BCA
+                            </option>
+
+                            <option value="B.Sc">
+                                B.Sc
+                            </option>
+
+                            <option value="B.E">
+                                B.E
+                            </option>
+
+                            <option value="M.Tech">
+                                M.Tech
+                            </option>
+
+                            <option value="MCA">
+                                MCA
+                            </option>
+
+                            <option value="M.Sc">
+                                M.Sc
+                            </option>
+
+                            <option value="MBA">
+                                MBA
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <div class="suggestion">
+
+                            Suggested:
+                            <span>
+                                B.Tech, BCA, B.Sc, B.E, M.Tech, MCA
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- BRANCH -->
+
+                    <div class="field">
+
+                        <label>
+                            Branch
+                        </label>
+
+                        <select
+                            name="Branch"
+                            required
+                        >
+
+                            <option value="">
+                                Select Branch
+                            </option>
+
+                            <option value="CSE">
+                                Computer Science & Engineering
+                            </option>
+
+                            <option value="IT">
+                                Information Technology
+                            </option>
+
+                            <option value="AI_ML">
+                                Artificial Intelligence & Machine Learning
+                            </option>
+
+                            <option value="AI_DS">
+                                Artificial Intelligence & Data Science
+                            </option>
+
+                            <option value="ECE">
+                                Electronics & Communication
+                            </option>
+
+                            <option value="EEE">
+                                Electrical & Electronics
+                            </option>
+
+                            <option value="ME">
+                                Mechanical Engineering
+                            </option>
+
+                            <option value="CE">
+                                Civil Engineering
+                            </option>
+
+                            <option value="DS">
+                                Data Science
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <div class="suggestion">
+
+                            Suggested:
+                            <span>
+                                CSE, IT, AI/ML, AI/DS, ECE, Data Science
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SEMESTER -->
+
+                    <div class="field">
+
+                        <label>
+                            Semester
+                        </label>
+
+                        <input
+                            type="number"
+                            name="Semester"
+                            min="1"
+                            max="12"
+                            placeholder="Enter semester"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <!-- CGPA -->
+
+                    <div class="field">
+
+                        <label>
+                            CGPA
+                        </label>
+
+                        <input
+                            type="number"
+                            name="CGPA"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            placeholder="e.g. 8.20"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 TECHNICAL SKILLS
+            ========================= -->
+
+            <div class="form-section">
+
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+                        💻
+                    </div>
+
+                    Technical Skills
+
+                </div>
+
+
+
+                <div class="form-grid">
+
+
+                    <!-- PYTHON -->
+
+                    <div class="field">
+
+                        <label>
+                            Python
+                        </label>
+
+                        <select
+                            name="Python"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- SQL -->
+
+                    <div class="field">
+
+                        <label>
+                            SQL
+                        </label>
+
+                        <select
+                            name="SQL"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- JAVA -->
+
+                    <div class="field">
+
+                        <label>
+                            Java
+                        </label>
+
+                        <select
+                            name="Java"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- C++ -->
+
+                    <div class="field">
+
+                        <label>
+                            C++
+                        </label>
+
+                        <select
+                            name="C++"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- HTML CSS -->
+
+                    <div class="field">
+
+                        <label>
+                            HTML / CSS
+                        </label>
+
+                        <select
+                            name="HTML_CSS"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- MACHINE LEARNING -->
+
+                    <div class="field">
+
+                        <label>
+                            Machine Learning
+                        </label>
+
+                        <select
+                            name="Machine_Learning"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- GIT GITHUB -->
+
+                    <div class="field">
+
+                        <label>
+                            Git / GitHub
+                        </label>
+
+                        <select
+                            name="Git_GitHub"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 SOFT SKILLS
+            ========================= -->
+
+            <div class="form-section">
+
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+                        🧠
+                    </div>
+
+                    Soft Skills
+
+                </div>
+
+
+
+                <div class="form-grid">
+
+
+                    <!-- COMMUNICATION -->
+
+                    <div class="field">
+
+                        <label>
+                            Communication
+                        </label>
+
+                        <select
+                            name="Communication"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- ENGLISH -->
+
+                    <div class="field">
+
+                        <label>
+                            English Communication
+                        </label>
+
+                        <select
+                            name="English_Communication"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- PROBLEM SOLVING -->
+
+                    <div class="field">
+
+                        <label>
+                            Problem Solving
+                        </label>
+
+                        <select
+                            name="Problem_Solving"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- TEAMWORK -->
+
+                    <div class="field">
+
+                        <label>
+                            Teamwork
+                        </label>
+
+                        <select
+                            name="Teamwork"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- CREATIVITY -->
+
+                    <div class="field">
+
+                        <label>
+                            Creativity
+                        </label>
+
+                        <select
+                            name="Creativity"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- APTITUDE -->
+
+                    <div class="field">
+
+                        <label>
+                            Aptitude Level
+                        </label>
+
+                        <select
+                            name="Aptitude_Level"
+                            required
+                        >
+
+                            <option value="">
+                                Select Level
+                            </option>
+
+                            <option value="0">
+                                Beginner
+                            </option>
+
+                            <option value="1">
+                                Intermediate
+                            </option>
+
+                            <option value="2">
+                                Advanced
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 INTEREST & EXPERIENCE
+            ========================= -->
+
+            <div class="form-section">
+
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+                        🚀
+                    </div>
+
+                    Interests & Experience
+
+                </div>
+
+
+
+                <div class="form-grid">
+
+
+                    <!-- INTEREST -->
+
+                    <div class="field">
+
+                        <label>
+                            Career Interest
+                        </label>
+
+                        <select
+                            name="Interest"
+                            required
+                        >
+
+                            <option value="">
+                                Select Interest
+                            </option>
+
+                            <option value="Artificial Intelligence">
+                                Artificial Intelligence
+                            </option>
+
+                            <option value="Machine Learning">
+                                Machine Learning
+                            </option>
+
+                            <option value="Data Science">
+                                Data Science
+                            </option>
+
+                            <option value="Data Analytics">
+                                Data Analytics
+                            </option>
+
+                            <option value="Web Development">
+                                Web Development
+                            </option>
+
+                            <option value="Software Development">
+                                Software Development
+                            </option>
+
+                            <option value="Cyber Security">
+                                Cyber Security
+                            </option>
+
+                            <option value="Cloud Computing">
+                                Cloud Computing
+                            </option>
+
+                            <option value="DevOps">
+                                DevOps
+                            </option>
+
+                            <option value="App Development">
+                                App Development
+                            </option>
+
+                            <option value="UI UX Design">
+                                UI / UX Design
+                            </option>
+
+                            <option value="Networking">
+                                Networking
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <div class="suggestion">
+
+                            Suggested:
+                            <span>
+                                AI, ML, Data Science, Web Development,
+                                Cyber Security, Cloud Computing
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PROJECTS -->
+
+                    <div class="field">
+
+                        <label>
+                            Projects
+                        </label>
+
+                        <select
+                            name="Projects"
+                            required
+                        >
+
+                            <option value="">
+                                Select Projects
+                            </option>
+
+                            <option value="0">
+                                0 Projects
+                            </option>
+
+                            <option value="1">
+                                1 Project
+                            </option>
+
+                            <option value="2">
+                                2 Projects
+                            </option>
+
+                            <option value="3">
+                                3+ Projects
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- INTERNSHIP -->
+
+                    <div class="field">
+
+                        <label>
+                            Internship
+                        </label>
+
+                        <select
+                            name="Internship"
+                            required
+                        >
+
+                            <option value="">
+                                Select Internship
+                            </option>
+
+                            <option value="0">
+                                No
+                            </option>
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- CERTIFICATIONS -->
+
+                    <div class="field">
+
+                        <label>
+                            Certifications
+                        </label>
+
+                        <select
+                            name="Certifications"
+                            required
+                        >
+
+                            <option value="">
+                                Select Certifications
+                            </option>
+
+                            <option value="0">
+                                None
+                            </option>
+
+                            <option value="1">
+                                1 Certification
+                            </option>
+
+                            <option value="2">
+                                2 Certifications
+                            </option>
+
+                            <option value="3">
+                                3+ Certifications
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 SUBMIT
+            ========================= -->
+
+            <div class="submit-area">
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+
+                    🤖 Analyze My Career
+
+                </button>
+
+
+                <p class="note">
+
+                    Your information is used only
+                    to generate your CareerCompass AI
+                    recommendation.
+
+                </p>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+
+</body>
+
+</html>

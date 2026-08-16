@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CareerCompass AI</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(124, 58, 237, 0.30),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 70%,
+                    rgba(37, 99, 235, 0.25),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #070a16,
+                    #10152b 55%,
+                    #080b18
+                );
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+
+            width: 100%;
+
+            padding: 22px 7%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: relative;
+
+            z-index: 100;
+        }
+
+
+        .logo {
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .logo span {
+
+            color: #a78bfa;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+
+        .nav-link {
+
+            color: #b7bfd4;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-link:hover {
+
+            color: white;
+        }
+
+
+        .nav-btn {
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 20px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid rgba(255,255,255,0.20);
+
+            transition: 0.3s;
+        }
+
+
+        .nav-btn:hover {
+
+            background: #7c3aed;
+
+            border-color: #7c3aed;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+
+            min-height: 680px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 60px;
+
+            padding: 70px 7% 100px;
+        }
+
+
+        .hero-left {
+
+            width: 56%;
+        }
+
+
+        .badge {
+
+            display: inline-block;
+
+            padding: 9px 17px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(139, 92, 246, 0.13);
+
+            border:
+                1px solid rgba(167, 139, 250, 0.35);
+
+            color: #c4b5fd;
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(
+                46px,
+                6vw,
+                78px
+            );
+
+            line-height: 1.04;
+
+            letter-spacing: -2.5px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero h1 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a78bfa,
+                    #60a5fa,
+                    #c084fc
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .hero-text {
+
+            max-width: 650px;
+
+            color: #b3bbd0;
+
+            font-size: 18px;
+
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+        }
+
+
+        .start-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            padding: 16px 27px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #4f46e5
+                );
+
+            box-shadow:
+                0 18px 45px
+                rgba(79, 70, 229, 0.32);
+
+            transition: 0.3s;
+        }
+
+
+        .start-btn:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 22px 55px
+                rgba(124, 58, 237, 0.45);
+        }
+
+
+        /* =========================================
+           HERO FEATURES
+        ========================================= */
+
+        .hero-features {
+
+            display: flex;
+
+            gap: 30px;
+
+            margin-top: 50px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .hero-feature {
+
+            color: #9ea7bd;
+
+            font-size: 13px;
+        }
+
+
+        .hero-feature strong {
+
+            display: block;
+
+            color: white;
+
+            font-size: 16px;
+
+            margin-bottom: 5px;
+        }
+
+
+        /* =========================================
+           AI CARD
+        ========================================= */
+
+        .hero-right {
+
+            width: 40%;
+
+            display: flex;
+
+            justify-content: center;
+        }
+
+
+        .ai-card {
+
+            width: 390px;
+
+            max-width: 100%;
+
+            padding: 32px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.065);
+
+            border:
+                1px solid rgba(255,255,255,0.13);
+
+            backdrop-filter: blur(20px);
+
+            box-shadow:
+                0 35px 90px
+                rgba(0,0,0,0.40);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .ai-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(124,58,237,0.28);
+
+            filter: blur(50px);
+
+            top: -80px;
+
+            right: -70px;
+        }
+
+
+        .ai-icon {
+
+            width: 70px;
+
+            height: 70px;
+
+            border-radius: 22px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 33px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #2563eb
+                );
+
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 15px 35px
+                rgba(79,70,229,0.35);
+        }
+
+
+        .ai-card h2 {
+
+            font-size: 28px;
+
+            line-height: 1.25;
+
+            margin-bottom: 13px;
+        }
+
+
+        .ai-card p {
+
+            color: #aeb6ca;
+
+            line-height: 1.7;
+
+            margin-bottom: 25px;
+        }
+
+
+        .analysis {
+
+            padding: 17px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            margin-bottom: 12px;
+        }
+
+
+        .analysis-title {
+
+            color: #cdd2e1;
+
+            font-size: 13px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .progress {
+
+            height: 7px;
+
+            background:
+                rgba(255,255,255,0.10);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .progress-bar {
+
+            width: 82%;
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #8b5cf6,
+                    #60a5fa
+                );
+        }
+
+
+        /* =========================================
+           SERVICES SECTION
+        ========================================= */
+
+        .services {
+
+            padding: 100px 7%;
+
+            background:
+                rgba(255,255,255,0.025);
+        }
+
+
+        .section-heading {
+
+            max-width: 720px;
+
+            text-align: center;
+
+            margin: auto;
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 44px;
+
+            line-height: 1.2;
+
+            margin: 18px 0;
+        }
+
+
+        .section-heading h2 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a78bfa,
+                    #60a5fa
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .section-heading p {
+
+            color: #9da6bb;
+
+            line-height: 1.8;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================================
+           SERVICE GRID
+        ========================================= */
+
+        .service-grid {
+
+            margin-top: 55px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .service-card {
+
+            padding: 30px;
+
+            min-height: 220px;
+
+            border-radius: 24px;
+
+            background:
+                rgba(255,255,255,0.055);
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            transition:
+                0.3s;
+        }
+
+
+        .service-card:hover {
+
+            transform: translateY(-8px);
+
+            background:
+                rgba(124,58,237,0.10);
+
+            border-color:
+                rgba(167,139,250,0.35);
+
+            box-shadow:
+                0 20px 50px
+                rgba(0,0,0,0.20);
+        }
+
+
+        .service-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #2563eb
+                );
+
+            font-size: 26px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .service-card h3 {
+
+            font-size: 20px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .service-card p {
+
+            color: #9da5bb;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================
+           CTA SECTION
+        ========================================= */
+
+        .cta {
+
+            padding: 100px 7%;
+
+            text-align: center;
+        }
+
+
+        .cta-box {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            padding: 60px 35px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(124,58,237,0.18),
+                    rgba(37,99,235,0.13)
+                );
+
+            border:
+                1px solid rgba(167,139,250,0.20);
+        }
+
+
+        .cta-box h2 {
+
+            font-size: 42px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .cta-box p {
+
+            color: #aeb6ca;
+
+            line-height: 1.7;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            text-align: center;
+
+            padding: 28px;
+
+            color: #6f7890;
+
+            font-size: 13px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.05);
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+
+                gap: 12px;
+            }
+
+            .nav-link {
+
+                display: none;
+            }
+
+            .hero {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+            .hero-left,
+            .hero-right {
+
+                width: 100%;
+            }
+
+            .hero-text {
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .hero-features {
+
+                justify-content: center;
+            }
+
+            .service-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                padding:
+                    18px 5%;
+            }
+
+            .hero {
+
+                padding:
+                    50px 5% 70px;
+            }
+
+            .hero h1 {
+
+                font-size: 45px;
+            }
+
+            .services {
+
+                padding:
+                    75px 5%;
+            }
+
+            .service-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+
+                font-size: 34px;
+            }
+
+            .cta {
+
+                padding:
+                    70px 5%;
+            }
+
+            .cta-box h2 {
+
+                font-size: 32px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Career<span>Compass</span> AI
+        </div>
+
+
+        <div class="nav-links">
+
+            <a
+                href="/"
+                class="nav-link"
+            >
+                Home
+            </a>
+
+
+            <a
+                href="#features"
+                class="nav-link"
+            >
+                Features
+            </a>
+
+
+            <a
+                href="#about"
+                class="nav-link"
+            >
+                About
+            </a>
+
+
+            <a
+                href="/form"
+                class="nav-btn"
+            >
+                Start Analysis →
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================
+         HERO
+    ====================================== -->
+
+    <main>
+
+        <section class="hero">
+
+
+            <div class="hero-left">
+
+                <div class="badge">
+                    ✦ AI-Powered Career Recommendation
+                </div>
+
+
+                <h1>
+
+                    Find the career
+                    <br>
+
+                    that
+                    <span>fits you.</span>
+
+                </h1>
+
+
+                <p class="hero-text">
+
+                    CareerCompass AI analyzes your academic
+                    profile, technical skills, interests,
+                    projects and experience to recommend
+                    a career path that matches your profile.
+
+                </p>
+
+
+                <a
+                    href="/form"
+                    class="start-btn"
+                >
+
+                    Start Your Career Analysis
+
+                    <span>→</span>
+
+                </a>
+
+
+                <div class="hero-features">
+
+
+                    <div class="hero-feature">
+
+                        <strong>
+                            🤖 AI Analysis
+                        </strong>
+
+                        Intelligent prediction
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <strong>
+                            📊 Skill Based
+                        </strong>
+
+                        Profile analysis
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <strong>
+                            🎯 Personalized
+                        </strong>
+
+                        Career recommendation
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 AI CARD
+            ================================== -->
+
+            <div class="hero-right">
+
+
+                <div class="ai-card">
+
+
+                    <div class="ai-icon">
+                        🤖
+                    </div>
+
+
+                    <h2>
+                        Your Career,
+                        Reimagined.
+                    </h2>
+
+
+                    <p>
+
+                        Turn your education, skills
+                        and interests into a clear
+                        career direction with AI.
+
+                    </p>
+
+
+                    <div class="analysis">
+
+                        <div class="analysis-title">
+                            Profile Analysis
+                        </div>
+
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-bar"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="analysis">
+
+                        <div class="analysis-title">
+                            🎯 Career Recommendation
+                        </div>
+
+
+                        <strong>
+                            Ready to discover yours
+                        </strong>
+
+                    </div>
+
+
+                    <div class="analysis">
+
+                        <div class="analysis-title">
+                            📈 AI Career Match
+                        </div>
+
+
+                        <strong>
+                            Personalized for you
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             FEATURES
+        ====================================== -->
+
+        <section
+            class="services"
+            id="features"
+        >
+
+
+            <div class="section-heading">
+
+
+                <div class="badge">
+                    ✦ What CareerCompass AI Does
+                </div>
+
+
+                <h2>
+
+                    Everything you need to
+
+                    <span>
+                        choose your path.
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Get more than just a career prediction.
+                    Understand your strengths and discover
+                    your next career direction.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="service-grid">
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        AI Career Analysis
+                    </h3>
+
+                    <p>
+                        Analyze your academic profile,
+                        skills, interests and experience
+                        using machine learning.
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Skill Assessment
+                    </h3>
+
+                    <p>
+                        Understand your technical,
+                        communication and problem-solving
+                        strengths.
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Career Recommendation
+                    </h3>
+
+                    <p>
+                        Receive an AI-powered career
+                        recommendation based on your
+                        complete profile.
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        📈
+                    </div>
+
+                    <h3>
+                        Career Match Score
+                    </h3>
+
+                    <p>
+                        Understand how strongly your
+                        profile matches the recommended
+                        career.
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        🚀
+                    </div>
+
+                    <h3>
+                        Career Roadmap
+                    </h3>
+
+                    <p>
+                        Discover useful skills,
+                        technologies and learning
+                        directions for your future.
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        📄
+                    </div>
+
+                    <h3>
+                        Career Report
+                    </h3>
+
+                    <p>
+                        Generate a personalized report
+                        containing your career recommendation
+                        and profile analysis.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             ABOUT / CTA
+        ====================================== -->
+
+        <section
+            class="cta"
+            id="about"
+        >
+
+
+            <div class="cta-box">
+
+
+                <div class="badge">
+                    ✦ Start Your Journey
+                </div>
+
+
+                <h2>
+                    Ready to discover
+                    your career?
+                </h2>
+
+
+                <p>
+
+                    Complete your profile and let
+                    CareerCompass AI help you discover
+                    a career direction that matches you.
+
+                </p>
+
+
+                <a
+                    href="/form"
+                    class="start-btn"
+                >
+
+                    Analyze My Career
+
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        © 2026 CareerCompass AI
+        · Intelligent Career Guidance
+
+    </footer>
+
+
+</body>
+
+</html>

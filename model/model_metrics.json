@@ -1,0 +1,46 @@
+{
+    "accuracy": 0.9,
+    "accuracy_percentage": 90.0,
+    "number_of_rows": 700,
+    "number_of_features": 23,
+    "number_of_careers": 10,
+    "careers": [
+        "AI Engineer",
+        "Cloud Engineer",
+        "Cyber Security Analyst",
+        "Data Analyst",
+        "Data Scientist",
+        "DevOps Engineer",
+        "ML Engineer",
+        "Software Developer",
+        "UI/UX Designer",
+        "Web Developer"
+    ],
+    "categorical_columns": [
+        "Gender",
+        "Degree",
+        "Branch",
+        "Python",
+        "SQL",
+        "Java",
+        "C++",
+        "HTML_CSS",
+        "Machine_Learning",
+        "Git_GitHub",
+        "Communication",
+        "English_Communication",
+        "Problem_Solving",
+        "Teamwork",
+        "Creativity",
+        "Aptitude_Level",
+        "Interest"
+    ],
+    "numerical_columns": [
+        "Age",
+        "Semester",
+        "CGPA",
+        "Projects",
+        "Internship",
+        "Certifications"
+    ]
+}
