@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Career Recommendation | CareerCompass AI
+    </title>
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(112, 76, 255, 0.20),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(177, 92, 255, 0.16),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #070b25,
+                    #0c1235 55%,
+                    #090d29
+                );
+
+            color: white;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            height: 82px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 8%;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            background:
+                rgba(7,11,37,0.88);
+
+            backdrop-filter: blur(12px);
+
+        }
+
+
+        .logo {
+
+            font-size: 27px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.5px;
+
+        }
+
+
+        .logo span {
+
+            color: #a978ff;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 34px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: #ad7dff;
+
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding: 65px 0 80px;
+
+        }
+
+
+        /* =====================================================
+           BADGE
+        ===================================================== */
+
+        .badge {
+
+            display: inline-block;
+
+            padding: 11px 23px;
+
+            border:
+                1px solid
+                rgba(155,108,255,0.65);
+
+            border-radius: 40px;
+
+            color: #d1bcff;
+
+            font-weight: 700;
+
+            background:
+                rgba(139,85,255,0.10);
+
+            box-shadow:
+                0 0 25px
+                rgba(120,75,255,0.10);
+
+            margin-bottom: 24px;
+
+        }
+
+
+        /* =====================================================
+           TITLE
+        ===================================================== */
+
+        .title {
+
+            text-align: center;
+
+            font-size: 56px;
+
+            line-height: 1.06;
+
+            margin-bottom: 18px;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    #ffffff,
+                    #d5c1ff
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #cbd0e8;
+
+            font-size: 18px;
+
+            line-height: 1.6;
+
+            max-width: 750px;
+
+            margin:
+                0 auto 45px;
+
+        }
+
+
+        /* =====================================================
+           MAIN CARD
+        ===================================================== */
+
+        .result-card {
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(30,34,75,0.92),
+                    rgba(17,22,56,0.94)
+                );
+
+            border:
+                1px solid
+                rgba(145,93,255,0.38);
+
+            border-radius: 28px;
+
+            padding: 42px;
+
+            box-shadow:
+                0 25px 80px
+                rgba(0,0,0,0.38);
+
+        }
+
+
+        /* =====================================================
+           CAREER BOX
+        ===================================================== */
+
+        .career-box {
+
+            text-align: center;
+
+            padding: 38px 25px;
+
+            border-radius: 24px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    rgba(112,73,255,0.23),
+                    rgba(183,113,255,0.07)
+                );
+
+            border:
+                1px solid
+                rgba(173,119,255,0.42);
+
+            margin-bottom: 34px;
+
+        }
+
+
+        .career-label {
+
+            color: #c7afff;
+
+            font-size: 15px;
+
+            letter-spacing: 1.5px;
+
+            font-weight: 800;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .career-name {
+
+            font-size: 42px;
+
+            font-weight: 800;
+
+            color: white;
+
+            word-break: break-word;
+
+        }
+
+
+        /* =====================================================
+           CONFIDENCE
+        ===================================================== */
+
+        .confidence-section {
+
+            margin: 30px 0 38px;
+
+        }
+
+
+        .confidence-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+        }
+
+
+        .confidence-value {
+
+            color: #c9a9ff;
+
+            font-size: 20px;
+
+        }
+
+
+        .progress {
+
+            width: 100%;
+
+            height: 14px;
+
+            border-radius: 20px;
+
+            background: #292e55;
+
+            overflow: hidden;
+
+        }
+
+
+        .progress-bar {
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    #6955ff,
+                    #bd76ff
+                );
+
+            box-shadow:
+                0 0 18px
+                rgba(161,105,255,0.45);
+
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ===================================================== */
+
+        .section-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin:
+                42px 0 20px;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 25px;
+
+            color: #d2c0ff;
+
+        }
+
+
+        .section-heading-line {
+
+            flex: 1;
+
+            height: 1px;
+
+            background:
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        /* =====================================================
+           INFORMATION GRID
+        ===================================================== */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+
+        }
+
+
+        .info-card {
+
+            padding: 21px;
+
+            min-height: 105px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.045);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            transition: 0.3s;
+
+        }
+
+
+        .info-card:hover {
+
+            transform: translateY(-3px);
+
+            border-color:
+                rgba(164,113,255,0.40);
+
+            background:
+                rgba(135,92,255,0.07);
+
+        }
+
+
+        .info-card h3 {
+
+            color: #bca5ff;
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.7px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .info-card p {
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            word-break: break-word;
+
+        }
+
+
+        /* =====================================================
+           SKILL CARDS
+        ===================================================== */
+
+        .skills-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+
+        }
+
+
+        .skill-card {
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
+
+        }
+
+
+        .skill-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .skill-name {
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+        }
+
+
+        .skill-level {
+
+            color: #c6a8ff;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+        }
+
+
+        .skill-track {
+
+            width: 100%;
+
+            height: 7px;
+
+            background: #292e55;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+        }
+
+
+        .skill-fill {
+
+            height: 100%;
+
+            border-radius: 20px;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    #6655ff,
+                    #ba72ff
+                );
+
+        }
+
+
+        /* =====================================================
+           SKILL GAP
+        ===================================================== */
+
+        .skill-gap-box {
+
+            padding: 28px;
+
+            border-radius: 22px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    rgba(94,73,190,0.14),
+                    rgba(30,34,75,0.60)
+                );
+
+            border:
+                1px solid
+                rgba(147,109,255,0.25);
+
+        }
+
+
+        .gap-intro {
+
+            color: #d0d4e9;
+
+            line-height: 1.7;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .gap-list {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 13px;
+
+        }
+
+
+        .gap-item {
+
+            padding: 16px 18px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,0.045);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
+
+        }
+
+
+        .gap-item strong {
+
+            color: #ffffff;
+
+        }
+
+
+        .gap-item span {
+
+            display: block;
+
+            color: #aeb4d0;
+
+            font-size: 13px;
+
+            margin-top: 5px;
+
+        }
+
+
+        /* =====================================================
+           CAREER INSIGHT
+        ===================================================== */
+
+        .analysis-box {
+
+            margin-top: 35px;
+
+            padding: 30px;
+
+            border-radius: 21px;
+
+            background:
+                rgba(8,12,40,0.65);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        .analysis-box h2 {
+
+            color: #c4a7ff;
+
+            margin-bottom: 14px;
+
+            font-size: 23px;
+
+        }
+
+
+        .analysis-box p {
+
+            color: #d6daee;
+
+            line-height: 1.8;
+
+            font-size: 16px;
+
+        }
+
+
+        /* =====================================================
+           ROADMAP
+        ===================================================== */
+
+        .roadmap {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .roadmap-card {
+
+            position: relative;
+
+            padding: 25px;
+
+            border-radius: 19px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+        }
+
+
+        .roadmap-number {
+
+            width: 38px;
+
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #7057ff,
+                    #a55cff
+                );
+
+            font-weight: 800;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .roadmap-card h3 {
+
+            margin-bottom: 9px;
+
+            font-size: 18px;
+
+        }
+
+
+        .roadmap-card p {
+
+            color: #bfc5df;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .buttons {
+
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 42px;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .btn {
+
+            padding: 15px 25px;
+
+            border-radius: 14px;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+
+            border: none;
+
+            cursor: pointer;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .primary {
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #7057ff,
+                    #a55cff
+                );
+
+            box-shadow:
+                0 10px 30px
+                rgba(112,87,255,0.25);
+
+        }
+
+
+        .secondary {
+
+            color: white;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.18);
+
+            background:
+                rgba(255,255,255,0.05);
+
+        }
+
+
+        .btn:hover {
+
+            transform: translateY(-3px);
+
+        }
+
+
+        /* =====================================================
+           ERROR
+        ===================================================== */
+
+        .error-card {
+
+            text-align: center;
+
+            padding: 50px;
+
+            border:
+                1px solid
+                #e34b68;
+
+            border-radius: 22px;
+
+            background:
+                rgba(75,20,45,0.35);
+
+        }
+
+
+        .error-card h2 {
+
+            color: #ff9aaa;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .error-card p {
+
+            color: #ffd9df;
+
+            font-size: 18px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer-note {
+
+            text-align: center;
+
+            margin-top: 35px;
+
+            color: #747b9e;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .info-grid,
+            .skills-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .roadmap {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                padding: 0 5%;
+
+            }
+
+
+            .logo {
+
+                font-size: 21px;
+
+            }
+
+
+            .nav-links {
+
+                gap: 13px;
+
+            }
+
+
+            .nav-links a {
+
+                font-size: 13px;
+
+            }
+
+
+            .container {
+
+                width: 94%;
+
+                padding-top: 40px;
+
+            }
+
+
+            .result-card {
+
+                padding: 22px;
+
+                border-radius: 21px;
+
+            }
+
+
+            .title {
+
+                font-size: 39px;
+
+            }
+
+
+            .subtitle {
+
+                font-size: 15px;
+
+            }
+
+
+            .career-name {
+
+                font-size: 29px;
+
+            }
+
+
+            .info-grid,
+            .skills-grid,
+            .gap-list {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .buttons {
+
+                flex-direction: column;
+
+            }
+
+
+            .btn {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            🎯 CareerCompass<span>AI</span>
+
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/form">
+                Assessment
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="container">
+
+
+        <div style="text-align:center;">
+
+            <div class="badge">
+
+                🤖 AI CAREER ANALYSIS
+
+            </div>
+
+        </div>
+
+
+        <h1 class="title">
+
+            Your Career<br>
+            Recommendation
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Your academic profile, technical skills,
+            interests and experience have been analyzed
+            by CareerCompass AI.
+
+        </p>
+
+
+
+        <!-- =================================================
+             RESULT CARD
+        ================================================== -->
+
+        <div class="result-card">
+
+
+            {% if error %}
+
+
+                <!-- =========================================
+                     ERROR
+                ========================================== -->
+
+                <div class="error-card">
+
+                    <h2>
+
+                        ⚠️ Prediction Error
+
+                    </h2>
+
+
+                    <p>
+
+                        {{ error }}
+
+                    </p>
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- =========================================
+                     CAREER RESULT
+                ========================================== -->
+
+                <div class="career-box">
+
+                    <div class="career-label">
+
+                        🎯 RECOMMENDED CAREER
+
+                    </div>
+
+
+                    <div class="career-name">
+
+                        {{ prediction }}
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     CONFIDENCE
+                ========================================== -->
+
+                <div class="confidence-section">
+
+                    <div class="confidence-header">
+
+                        <span>
+
+                            🤖 Prediction Confidence
+
+                        </span>
+
+
+                        <span class="confidence-value">
+
+                            {{ confidence }}%
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            style="width: {{ confidence }}%;"
+                        >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     PROFILE
+                ========================================== -->
+
+                <div class="section-heading">
+
+                    <h2>
+                        📊 Your Profile
+                    </h2>
+
+                    <div class="section-heading-line"></div>
+
+                </div>
+
+
+                {% if user_data %}
+
+                <div class="info-grid">
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            🎓 Degree
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Degree", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            💻 Branch
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Branch", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            ⭐ Interest
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Interest", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            📚 CGPA
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("CGPA", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            👤 Age
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Age", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            📖 Semester
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Semester", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            👤 Gender
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Gender", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            🚀 Projects
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Projects", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            💼 Internship
+                        </h3>
+
+                        <p>
+
+                            {% if user_data.get("Internship") == 1
+                                  or
+                                  user_data.get("Internship") == "1"
+                                  or
+                                  user_data.get("Internship")|lower == "yes" %}
+
+                                Completed
+
+                            {% else %}
+
+                                Not Completed
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            🏆 Certifications
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Certifications", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            🎯 Aptitude
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Aptitude_Level", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="info-card">
+
+                        <h3>
+                            🧠 Problem Solving
+                        </h3>
+
+                        <p>
+                            {{ user_data.get("Problem_Solving", "N/A") }}
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- =========================================
+                     SKILLS
+                ========================================== -->
+
+                <div class="section-heading">
+
+                    <h2>
+                        💻 Skill Analysis
+                    </h2>
+
+                    <div class="section-heading-line"></div>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+
+                    <!-- Python -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Python
+                            </span>
+
+                            <span class="skill-level">
+
+                                {{ user_data.get("Python", "N/A") }}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Python") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Python") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- SQL -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                SQL
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("SQL", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("SQL") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("SQL") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Java -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Java
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("Java", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Java") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Java") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- C++ -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                C++
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("C++", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("C++") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("C++") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- HTML CSS -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                HTML / CSS
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("HTML_CSS", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("HTML_CSS") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("HTML_CSS") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Machine Learning -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Machine Learning
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("Machine_Learning", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Machine_Learning") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Machine_Learning") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Git -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Git / GitHub
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("Git_GitHub", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Git_GitHub") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Git_GitHub") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Communication -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Communication
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("Communication", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Communication") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Communication") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- English -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                English Communication
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("English_Communication", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("English_Communication") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("English_Communication") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Teamwork -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Teamwork
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("Teamwork", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Teamwork") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Teamwork") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Creativity -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Creativity
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("Creativity", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Creativity") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Creativity") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Problem Solving -->
+
+                    <div class="skill-card">
+
+                        <div class="skill-top">
+
+                            <span class="skill-name">
+                                Problem Solving
+                            </span>
+
+                            <span class="skill-level">
+                                {{ user_data.get("Problem_Solving", "N/A") }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="skill-track">
+
+                            {% if user_data.get("Problem_Solving") == "Advanced" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:100%;"
+                                ></div>
+
+                            {% elif user_data.get("Problem_Solving") == "Intermediate" %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:67%;"
+                                ></div>
+
+                            {% else %}
+
+                                <div
+                                    class="skill-fill"
+                                    style="width:34%;"
+                                ></div>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================================
+                     SKILL GAP
+                ========================================== -->
+
+                <div class="section-heading">
+
+                    <h2>
+                        🧩 Skill Gap Analysis
+                    </h2>
+
+                    <div class="section-heading-line"></div>
+
+                </div>
+
+
+                <div class="skill-gap-box">
+
+                    <p class="gap-intro">
+
+                        Based on your current profile and the
+                        recommended career direction,
+                        CareerCompass AI suggests focusing on
+                        the following areas to strengthen your
+                        career readiness.
+
+                    </p>
+
+
+                    <div class="gap-list">
+
+
+                        <div class="gap-item">
+
+                            <strong>
+                                🐍 Advanced Python
+                            </strong>
+
+                            <span>
+                                Strengthen programming,
+                                automation and data handling.
+                            </span>
+
+                        </div>
+
+
+                        <div class="gap-item">
+
+                            <strong>
+                                🤖 Machine Learning
+                            </strong>
+
+                            <span>
+                                Improve model building,
+                                evaluation and deployment.
+                            </span>
+
+                        </div>
+
+
+                        <div class="gap-item">
+
+                            <strong>
+                                📊 Data Analysis
+                            </strong>
+
+                            <span>
+                                Practice Pandas, NumPy,
+                                visualization and statistics.
+                            </span>
+
+                        </div>
+
+
+                        <div class="gap-item">
+
+                            <strong>
+                                🧠 Problem Solving
+                            </strong>
+
+                            <span>
+                                Build stronger analytical and
+                                logical thinking skills.
+                            </span>
+
+                        </div>
+
+
+                        <div class="gap-item">
+
+                            <strong>
+                                🚀 Real Projects
+                            </strong>
+
+                            <span>
+                                Build practical projects to
+                                demonstrate your skills.
+                            </span>
+
+                        </div>
+
+
+                        <div class="gap-item">
+
+                            <strong>
+                                💼 Industry Experience
+                            </strong>
+
+                            <span>
+                                Explore internships and
+                                practical work opportunities.
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     CAREER INSIGHT
+                ========================================== -->
+
+                <div class="analysis-box">
+
+                    <h2>
+                        💡 Career Insight
+                    </h2>
+
+
+                    <p>
+
+                        Based on the information provided,
+                        CareerCompass AI has analyzed your
+                        academic background, technical skills,
+                        interests and practical experience to
+                        identify a suitable career direction.
+
+                    </p>
+
+
+                    <p style="margin-top:13px;">
+
+                        Your recommended career should be treated
+                        as a starting point for further exploration.
+                        Continue developing relevant technical
+                        skills, building projects and gaining
+                        practical experience to improve your
+                        career readiness.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- =========================================
+                     CAREER ROADMAP
+                ========================================== -->
+
+                <div class="section-heading">
+
+                    <h2>
+                        🛣️ Recommended Roadmap
+                    </h2>
+
+                    <div class="section-heading-line"></div>
+
+                </div>
+
+
+                <div class="roadmap">
+
+
+                    <div class="roadmap-card">
+
+                        <div class="roadmap-number">
+                            1
+                        </div>
+
+
+                        <h3>
+                            Strengthen Skills
+                        </h3>
+
+
+                        <p>
+
+                            Improve the technical and
+                            professional skills relevant
+                            to your recommended career.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="roadmap-card">
+
+                        <div class="roadmap-number">
+                            2
+                        </div>
+
+
+                        <h3>
+                            Build Projects
+                        </h3>
+
+
+                        <p>
+
+                            Create practical projects and
+                            add them to your portfolio and
+                            GitHub profile.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="roadmap-card">
+
+                        <div class="roadmap-number">
+                            3
+                        </div>
+
+
+                        <h3>
+                            Gain Experience
+                        </h3>
+
+
+                        <p>
+
+                            Look for internships, real-world
+                            tasks and opportunities to apply
+                            your knowledge.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================================
+                     BUTTONS
+                ========================================== -->
+
+                <div class="buttons">
+
+
+                    <a
+                        href="/download-report"
+                        class="btn primary"
+                    >
+
+                        📄 Download Report
+
+                    </a>
+
+
+                    <a
+                        href="/form"
+                        class="btn primary"
+                    >
+
+                        🔄 Try Again
+
+                    </a>
+
+
+                    <a
+                        href="/"
+                        class="btn secondary"
+                    >
+
+                        ← Back to Home
+
+                    </a>
+
+
+                </div>
+
+
+                <div class="footer-note">
+
+                    🤖 Powered by CareerCompass AI
+                    • Machine Learning Career Recommendation System
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>
