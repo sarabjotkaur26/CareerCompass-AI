@@ -15,19 +15,25 @@
 
     <style>
 
+
         /* =========================================
            RESET
         ========================================= */
 
         * {
+
             margin: 0;
+
             padding: 0;
+
             box-sizing: border-box;
+
             font-family: "Segoe UI", Arial, sans-serif;
         }
 
 
         html {
+
             scroll-behavior: smooth;
         }
 
@@ -39,6 +45,7 @@
             color: white;
 
             background:
+
                 radial-gradient(
                     circle at 10% 20%,
                     rgba(124, 58, 237, 0.30),
@@ -60,6 +67,7 @@
 
             overflow-x: hidden;
         }
+
 
 
         /* =========================================
@@ -84,13 +92,51 @@
         }
 
 
+        /*
+           ADDED:
+           CareerCompass AI logo image
+        */
+
         .logo {
 
-            font-size: 25px;
+            display: flex;
 
-            font-weight: 800;
+            align-items: center;
 
-            letter-spacing: 0.5px;
+            width: 180px;
+        }
+
+
+        .logo img {
+
+            width: 160px;
+
+            height: auto;
+
+            display: block;
+
+            object-fit: contain;
+        }
+
+
+        /* =========================================
+           ADDED:
+           SMALL NAVBAR LOGO
+        ========================================= */
+
+        .navbar-logo {
+
+            width: 55px !important;
+
+            height: 55px;
+
+            object-fit: contain;
+
+            margin-right: 10px;
+
+            border-radius: 10px;
+
+            flex-shrink: 0;
         }
 
 
@@ -156,6 +202,7 @@
 
             transform: translateY(-2px);
         }
+
 
 
         /* =========================================
@@ -295,6 +342,7 @@
         }
 
 
+
         /* =========================================
            HERO FEATURES
         ========================================= */
@@ -329,6 +377,7 @@
 
             margin-bottom: 5px;
         }
+
 
 
         /* =========================================
@@ -503,6 +552,7 @@
         }
 
 
+
         /* =========================================
            SERVICES SECTION
         ========================================= */
@@ -559,6 +609,7 @@
 
             font-size: 16px;
         }
+
 
 
         /* =========================================
@@ -658,6 +709,7 @@
         }
 
 
+
         /* =========================================
            CTA SECTION
         ========================================= */
@@ -710,6 +762,7 @@
         }
 
 
+
         /* =========================================
            FOOTER
         ========================================= */
@@ -730,6 +783,7 @@
         }
 
 
+
         /* =========================================
            RESPONSIVE
         ========================================= */
@@ -741,10 +795,12 @@
                 gap: 12px;
             }
 
+
             .nav-link {
 
                 display: none;
             }
+
 
             .hero {
 
@@ -753,11 +809,13 @@
                 text-align: center;
             }
 
+
             .hero-left,
             .hero-right {
 
                 width: 100%;
             }
+
 
             .hero-text {
 
@@ -766,16 +824,19 @@
                 margin-right: auto;
             }
 
+
             .hero-features {
 
                 justify-content: center;
             }
+
 
             .service-grid {
 
                 grid-template-columns:
                     repeat(2, 1fr);
             }
+
         }
 
 
@@ -787,16 +848,31 @@
                     18px 5%;
             }
 
+
+            .logo {
+
+                width: 140px;
+            }
+
+
+            .logo img {
+
+                width: 125px;
+            }
+
+
             .hero {
 
                 padding:
                     50px 5% 70px;
             }
 
+
             .hero h1 {
 
                 font-size: 45px;
             }
+
 
             .services {
 
@@ -804,15 +880,18 @@
                     75px 5%;
             }
 
+
             .service-grid {
 
                 grid-template-columns: 1fr;
             }
 
+
             .section-heading h2 {
 
                 font-size: 34px;
             }
+
 
             .cta {
 
@@ -820,10 +899,12 @@
                     70px 5%;
             }
 
+
             .cta-box h2 {
 
                 font-size: 32px;
             }
+
         }
 
     </style>
@@ -840,42 +921,73 @@
 
     <nav class="navbar">
 
+
+        <!--
+            LOGO IMAGE ADDED
+            Keep logo.png inside static folder
+        -->
+
         <div class="logo">
+
+            <!-- ADDED: LOGO IMAGE -->
+
+            <img
+                src="{{ url_for('static', filename='logo.png') }}"
+                alt="CareerCompass AI Logo"
+                class="navbar-logo"
+            >
+
+            <!-- EXISTING TEXT - NOT REMOVED -->
+
             Career<span>Compass</span> AI
+
         </div>
 
 
+
         <div class="nav-links">
+
 
             <a
                 href="/"
                 class="nav-link"
             >
+
                 Home
+
             </a>
+
 
 
             <a
                 href="#features"
                 class="nav-link"
             >
+
                 Features
+
             </a>
+
 
 
             <a
                 href="#about"
                 class="nav-link"
             >
+
                 About
+
             </a>
+
 
 
             <a
                 href="/form"
                 class="nav-btn"
             >
+
                 Start Analysis →
+
             </a>
 
         </div>
@@ -895,20 +1007,27 @@
 
             <div class="hero-left">
 
+
                 <div class="badge">
+
                     ✦ AI-Powered Career Recommendation
+
                 </div>
+
 
 
                 <h1>
 
                     Find the career
+
                     <br>
 
                     that
+
                     <span>fits you.</span>
 
                 </h1>
+
 
 
                 <p class="hero-text">
@@ -921,6 +1040,7 @@
                 </p>
 
 
+
                 <a
                     href="/form"
                     class="start-btn"
@@ -931,6 +1051,7 @@
                     <span>→</span>
 
                 </a>
+
 
 
                 <div class="hero-features">
@@ -947,6 +1068,7 @@
                     </div>
 
 
+
                     <div class="hero-feature">
 
                         <strong>
@@ -956,6 +1078,7 @@
                         Profile analysis
 
                     </div>
+
 
 
                     <div class="hero-feature">
@@ -990,10 +1113,14 @@
                     </div>
 
 
+
                     <h2>
+
                         Your Career,
                         Reimagined.
+
                     </h2>
+
 
 
                     <p>
@@ -1005,50 +1132,72 @@
                     </p>
 
 
+
                     <div class="analysis">
 
+
                         <div class="analysis-title">
+
                             Profile Analysis
+
                         </div>
 
 
+
                         <div class="progress">
+
 
                             <div
                                 class="progress-bar"
                             ></div>
 
+
                         </div>
 
                     </div>
 
 
+
                     <div class="analysis">
 
+
                         <div class="analysis-title">
+
                             🎯 Career Recommendation
+
                         </div>
 
 
+
                         <strong>
+
                             Ready to discover yours
+
                         </strong>
 
                     </div>
+
 
 
                     <div class="analysis">
 
+
                         <div class="analysis-title">
+
                             📈 AI Career Match
+
                         </div>
 
 
+
                         <strong>
+
                             Personalized for you
+
                         </strong>
 
                     </div>
+
 
                 </div>
 
@@ -1072,8 +1221,11 @@
 
 
                 <div class="badge">
+
                     ✦ What CareerCompass AI Does
+
                 </div>
+
 
 
                 <h2>
@@ -1081,10 +1233,13 @@
                     Everything you need to
 
                     <span>
+
                         choose your path.
+
                     </span>
 
                 </h2>
+
 
 
                 <p>
@@ -1104,18 +1259,25 @@
 
                 <div class="service-card">
 
+
                     <div class="service-icon">
                         🧠
                     </div>
 
+
                     <h3>
+
                         AI Career Analysis
+
                     </h3>
 
+
                     <p>
+
                         Analyze your academic profile,
                         skills, interests and experience
                         using machine learning.
+
                     </p>
 
                 </div>
@@ -1123,19 +1285,26 @@
 
 
                 <div class="service-card">
+
 
                     <div class="service-icon">
                         📊
                     </div>
 
+
                     <h3>
+
                         Skill Assessment
+
                     </h3>
 
+
                     <p>
+
                         Understand your technical,
                         communication and problem-solving
                         strengths.
+
                     </p>
 
                 </div>
@@ -1143,19 +1312,26 @@
 
 
                 <div class="service-card">
+
 
                     <div class="service-icon">
                         🎯
                     </div>
 
+
                     <h3>
+
                         Career Recommendation
+
                     </h3>
 
+
                     <p>
+
                         Receive an AI-powered career
                         recommendation based on your
                         complete profile.
+
                     </p>
 
                 </div>
@@ -1163,19 +1339,26 @@
 
 
                 <div class="service-card">
+
 
                     <div class="service-icon">
                         📈
                     </div>
 
+
                     <h3>
+
                         Career Match Score
+
                     </h3>
 
+
                     <p>
+
                         Understand how strongly your
                         profile matches the recommended
                         career.
+
                     </p>
 
                 </div>
@@ -1183,19 +1366,26 @@
 
 
                 <div class="service-card">
+
 
                     <div class="service-icon">
                         🚀
                     </div>
 
+
                     <h3>
+
                         Career Roadmap
+
                     </h3>
 
+
                     <p>
+
                         Discover useful skills,
                         technologies and learning
                         directions for your future.
+
                     </p>
 
                 </div>
@@ -1204,18 +1394,25 @@
 
                 <div class="service-card">
 
+
                     <div class="service-icon">
                         📄
                     </div>
 
+
                     <h3>
+
                         Career Report
+
                     </h3>
 
+
                     <p>
+
                         Generate a personalized report
                         containing your career recommendation
                         and profile analysis.
+
                     </p>
 
                 </div>
@@ -1241,14 +1438,20 @@
 
 
                 <div class="badge">
+
                     ✦ Start Your Journey
+
                 </div>
 
 
+
                 <h2>
+
                     Ready to discover
                     your career?
+
                 </h2>
+
 
 
                 <p>
@@ -1258,6 +1461,7 @@
                     a career direction that matches you.
 
                 </p>
+
 
 
                 <a
